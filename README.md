@@ -44,4 +44,11 @@ pnpm pack
 
 ## 发布
 
-`0.1.0` 通过 `npm publish --access public --registry=https://registry.npmjs.org` 手动首发。后续版本若需 tag 自动发布，在 npm 包设置的 Trusted Publisher 中绑定 `GitHubNull/dingdong-icons` 与 workflow `ci.yml`（允许 `npm publish`），再在 CI 中启用 publish job 即可。
+推送 `v*` tag 触发 CI，通过 npm Trusted Publishing（OIDC）自动发布，无需 `NPM_TOKEN`：
+
+```bash
+git tag v0.1.0
+git push origin main --tags
+```
+
+前提：npm 包设置的 Trusted Publisher 已绑定 `GitHubNull/dingdong-icons` 与 workflow `ci.yml`（允许 `npm publish`）。
