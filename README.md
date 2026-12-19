@@ -41,3 +41,7 @@ pnpm pack
 ```
 
 新增/修改图标须保持线性版与 `solid/` 一一对应，无内联颜色，并登记到 `src/ddIconNames*.ts`（其中 Plugin 组与后端 `UI_ICONS` 白名单对应）。
+
+## 发布
+
+`0.1.0` 通过 `npm publish --access public --registry=https://registry.npmjs.org` 手动首发。后续版本若需 tag 自动发布，在 npm 包设置的 Trusted Publisher 中绑定 `GitHubNull/dingdong-icons` 与 workflow `ci.yml`（允许 `npm publish`），再在 CI 中启用 publish job 即可。
