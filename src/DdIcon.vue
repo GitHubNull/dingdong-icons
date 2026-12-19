@@ -61,9 +61,14 @@ const inner = computed(
   flex-shrink: 0;
 }
 
-/* 线性版品牌点缀段（默认琥珀，可用 --dd-icon-accent 覆盖），源文件中以 class="dd-accent" 标记 */
+/* 线性版品牌点缀段（默认琥珀，可用 --dd-icon-accent 覆盖），开放路径用 dd-accent，闭合圆点/色块用 dd-accent dd-accent-fill */
 .dd-icon:not(.dd-icon--solid) :deep(.dd-accent) {
   stroke: var(--dd-icon-accent, #f59e0b);
+}
+
+.dd-icon:not(.dd-icon--solid) :deep(.dd-accent-fill) {
+  fill: var(--dd-icon-accent, #f59e0b);
+  stroke: none;
 }
 
 /* 实心版点缀段为填充色块 */

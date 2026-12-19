@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-  <path d="M7.5 18.5a4.3 4.3 0 0 1-.5-8.6A6 6 0 0 1 18.2 8a4 4 0 0 1-.2 8.5H7.5z"/>
-  <path d="M11.2 12.3h1.6v4h-1.6zM10 13.5h4v1.6h-4z"/>
-  <circle class="dd-accent" cx="12" cy="14.3" r="1"/>
+  <circle cx="9.5" cy="7.5" r="3.3"/>
+  <path d="M3.5 20a6 6 0 0 1 12 0v-.5h-12z"/>
+  <path class="dd-accent" d="M16.75 14L16.75 19A0.75 0.75 0 1 0 18.25 19L18.25 14A0.75 0.75 0 1 0 16.75 14zM15 17.25L20 17.25A0.75 0.75 0 1 0 20 15.75L15 15.75A0.75 0.75 0 1 0 15 17.25z"/>
 </svg>

@@ -2,5 +2,5 @@
   <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
   <rect x="5.5" y="11" width="13" height="9.5" rx="2"/>
   <path d="M12 14.5v2.5"/>
-  <circle cx="12" cy="14.5" r="0.9" class="dd-accent"/>
+  <circle cx="12" cy="14.5" r="1" class="dd-accent dd-accent-fill"/>
 </svg>

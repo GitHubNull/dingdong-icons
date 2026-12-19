@@ -23,7 +23,10 @@ export const DD_ICON_NAMES_DOMAIN = [
   'dd-sequencer',
   'dd-extender',
   'dd-collaborator',
-  'dd-notes'
+  'dd-notes',
+  'dd-scan',
+  'dd-dashboard',
+  'dd-organizer'
 ] as const
 
 export type DdIconNameDomain = (typeof DD_ICON_NAMES_DOMAIN)[number]
