@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 4.5L19 9v6l-7 4.5L5 15V9zM12 4.5V12l7 3M12 12l-7 3M5 9l7 3 7-3"/>
+  <circle class="dd-accent dd-accent-fill" cx="12" cy="4.5" r="1.4"/>
+  <circle class="dd-accent dd-accent-fill" cx="5" cy="15" r="1.4"/>
+  <circle class="dd-accent dd-accent-fill" cx="19" cy="15" r="1.4"/>
+  <path class="dd-accent dd-accent-fill" d="M12 10.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6z"/>
+</svg>

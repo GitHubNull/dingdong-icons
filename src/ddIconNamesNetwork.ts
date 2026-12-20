@@ -1,0 +1,53 @@
+/** DdIcon 网络协议、证书与代理图标名称（H 类：HTTP/WS/TLS/CA/DNS/防火墙/移动端）。 */
+export const DD_ICON_NAMES_NETWORK = [
+  // HTTP / WebSocket / 流式（11）
+  'dd-http-request',
+  'dd-http-response',
+  'dd-http-status',
+  'dd-ws-handshake',
+  'dd-ws-ping',
+  'dd-ws-binary',
+  'dd-ws-text',
+  'dd-websocket-off',
+  'dd-frame-forward',
+  'dd-frame-drop',
+  'dd-stream',
+  // TLS / 证书 / CA（12）
+  'dd-ca-install',
+  'dd-root-ca',
+  'dd-client-cert',
+  'dd-cert-chain',
+  'dd-cert-expired',
+  'dd-cert-revoked',
+  'dd-tls-passthrough',
+  'dd-cipher-suite',
+  'dd-fingerprint',
+  'dd-key-pair',
+  'dd-csr',
+  'dd-https',
+  // 网络 / 代理 / 防火墙 / 移动端（22）
+  'dd-dns-override',
+  'dd-dns',
+  'dd-firewall',
+  'dd-firewall-allow',
+  'dd-firewall-block',
+  'dd-socks5',
+  'dd-upstream-proxy',
+  'dd-proxy-chain',
+  'dd-port-forward',
+  'dd-port',
+  'dd-ethernet',
+  'dd-wifi',
+  'dd-bluetooth',
+  'dd-mobile',
+  'dd-mobile-connect',
+  'dd-adb-install',
+  'dd-usb',
+  'dd-cross-platform',
+  'dd-tunnel',
+  'dd-nat',
+  'dd-latency',
+  'dd-network-off'
+] as const
+
+export type DdIconNameNetwork = (typeof DD_ICON_NAMES_NETWORK)[number]

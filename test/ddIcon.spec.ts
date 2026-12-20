@@ -17,6 +17,12 @@ import { DD_ICON_NAMES_NAV } from '@/ddIconNamesNav'
 import { DD_ICON_NAMES_PLUGIN } from '@/ddIconNamesPlugin'
 import { DD_ICON_NAMES_DOMAIN } from '@/ddIconNamesDomain'
 import { DD_ICON_NAMES_STATE } from '@/ddIconNamesState'
+import { DD_ICON_NAMES_UI } from '@/ddIconNamesUi'
+import { DD_ICON_NAMES_SECURITY } from '@/ddIconNamesSecurity'
+import { DD_ICON_NAMES_NETWORK } from '@/ddIconNamesNetwork'
+import { DD_ICON_NAMES_CODEC } from '@/ddIconNamesCodec'
+import { DD_ICON_NAMES_WIDGET } from '@/ddIconNamesWidget'
+import { DD_ICON_NAMES_PLATFORM } from '@/ddIconNamesPlatform'
 
 vi.mock('vue', async () => {
   const { createRequire } = await import('node:module')
@@ -24,16 +30,50 @@ vi.mock('vue', async () => {
 })
 
 describe('DdIcon 注册表', () => {
-  it('联合类型由四类清单组装且全局唯一（69 个）', () => {
+  it('联合类型由十类清单组装且全局唯一（365 个）', () => {
     const all = [
       ...DD_ICON_NAMES_NAV,
       ...DD_ICON_NAMES_PLUGIN,
       ...DD_ICON_NAMES_DOMAIN,
-      ...DD_ICON_NAMES_STATE
+      ...DD_ICON_NAMES_STATE,
+      ...DD_ICON_NAMES_UI,
+      ...DD_ICON_NAMES_SECURITY,
+      ...DD_ICON_NAMES_NETWORK,
+      ...DD_ICON_NAMES_CODEC,
+      ...DD_ICON_NAMES_WIDGET,
+      ...DD_ICON_NAMES_PLATFORM
     ]
-    expect(DD_ICON_NAMES).toHaveLength(69)
+    expect(DD_ICON_NAMES).toHaveLength(365)
     expect([...DD_ICON_NAMES]).toEqual(all)
     expect(new Set(all).size).toBe(all.length)
+  })
+
+  it('覆盖主仓库依赖收编的通用 UI 图标', () => {
+    for (const name of [
+      'dd-arrow-up',
+      'dd-chevron-right',
+      'dd-sort-asc',
+      'dd-check',
+      'dd-close',
+      'dd-plus',
+      'dd-delete',
+      'dd-edit',
+      'dd-copy',
+      'dd-download',
+      'dd-upload',
+      'dd-refresh',
+      'dd-search',
+      'dd-filter',
+      'dd-file-text',
+      'dd-calendar',
+      'dd-clock',
+      'dd-flask',
+      'dd-user',
+      'dd-warning'
+    ] as const) {
+      expect(isDdIconName(name), name).toBe(true)
+    }
+    expect([...DD_ICON_NAMES_UI].every((name) => DD_ICON_NAME_SET.has(name))).toBe(true)
   })
 
   it('覆盖主仓库导航独有图标与 UI 库空态图标', () => {
@@ -47,6 +87,38 @@ describe('DdIcon 注册表', () => {
       'dd-empty-filter',
       'dd-empty-log',
       'dd-empty-error'
+    ] as const) {
+      expect(isDdIconName(name), name).toBe(true)
+    }
+  })
+
+  it('覆盖按业务域前置规划的五个新分组（185 个）', () => {
+    expect(DD_ICON_NAMES_SECURITY).toHaveLength(48)
+    expect(DD_ICON_NAMES_NETWORK).toHaveLength(45)
+    expect(DD_ICON_NAMES_CODEC).toHaveLength(37)
+    expect(DD_ICON_NAMES_WIDGET).toHaveLength(33)
+    expect(DD_ICON_NAMES_PLATFORM).toHaveLength(22)
+    for (const name of [
+      'dd-payload',
+      'dd-role-matrix',
+      'dd-severity-critical',
+      'dd-graphql',
+      'dd-http-request',
+      'dd-ca-install',
+      'dd-ws-handshake',
+      'dd-wifi',
+      'dd-jwt',
+      'dd-encrypt',
+      'dd-diff',
+      'dd-file-har',
+      'dd-column-settings',
+      'dd-search-regex',
+      'dd-notification',
+      'dd-layout-grid',
+      'dd-project-new',
+      'dd-variable',
+      'dd-ai-assistant',
+      'dd-mcp'
     ] as const) {
       expect(isDdIconName(name), name).toBe(true)
     }

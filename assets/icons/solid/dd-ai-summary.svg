@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+  <path fill-rule="evenodd" d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14.7 4.2l2.1 2.1h-2.1zM8.25 8.25h5.5v1.5h-5.5zM8.25 11.75h4.5v1.5h-4.5z"/>
+  <path class="dd-accent" d="M14.5 12.8l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z"/>
+</svg>

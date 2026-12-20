@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+  <path d="M12 4.2L2.8 19.8h18.4L12 4.2z"/>
+  <path class="dd-accent" d="M11.25 10L11.25 14.2A0.75 0.75 0 1 0 12.75 14.2L12.75 10A0.75 0.75 0 1 0 11.25 10z"/>
+  <circle class="dd-accent" cx="12" cy="17.2" r="1.1"/>
+</svg>

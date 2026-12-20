@@ -2,6 +2,34 @@
 
 本项目的所有重要变更都会记录在此文件中，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)。
 
+## [0.4.0] - 2026-12-20
+
+### Added
+- 基于 `rustDingdong` 当前业务逻辑/路线图与 `dingdong-ui` 组件体系前瞻推演，新增 5 个业务域分组、共 185 个 `dd-*` 图标（线性与实心各 185 个，图标总数由 180 增至 365，推演目录见 `docs/icon-roadmap-catalog.md`）：
+  - `Security` 攻防安全（`DD_ICON_NAMES_SECURITY` / `DdIconNameSecurity`，48 个）：载荷与并发攻击模式、越权/会话/凭据、漏洞扫描/带外/熵与随机性、常见漏洞类型与绕过。
+  - `Network` 协议与网络（`DD_ICON_NAMES_NETWORK` / `DdIconNameNetwork`，45 个）：HTTP/WebSocket/流式、TLS/证书/CA、DNS/防火墙/代理/端口/移动端连接与跨平台。
+  - `Codec` 编解码与数据视图（`DD_ICON_NAMES_CODEC` / `DdIconNameCodec`，37 个）：加解密/哈希/JWT/压缩、序列化与文件格式家族、差异对比/报文视图/转换链。
+  - `Widget` 高级组件与布局（`DD_ICON_NAMES_WIDGET` / `DdIconNameWidget`，33 个）：表格列配置/冻结/拖拽、树/看板/时间线/虚拟滚动/分页、搜索模式/查看器、布局/窗口/通知反馈。
+  - `Platform` 工程与自动化平台（`DD_ICON_NAMES_PLATFORM` / `DdIconNamePlatform`，22 个）：工程管理/环境变量/快捷键、脚本调试/沙箱/MCP/AI/报告/Webhook/定时/Git。
+- 根导出新增上述 5 组常量与联合类型；`scripts/check-icons.mjs` 校验清单纳入全部 10 个 `ddIconNames*.ts`。
+
+### Changed
+- 新增图标全部遵循线实同构规范（开放主体描边对齐、闭合容器 `evenodd` 挖孔、开放点缀 `strokeOutline` 精确展开、闭合点缀 `dd-accent-fill`），并通过浅/深底 96px/24px/16px 光栅化评审（新图标中心偏移 ≤0.5 格、线实轮廓比 ≤1.25）。
+- 全库新增图标逐项审核修订：重做 `dd-link`（上橙下黑双对称链环叠压）、`dd-flask`（瓶内下半部橙黄液体块）、`dd-file-pdf`（右下凸出 `PDF` 镂空字标签牌）、`dd-share`（经典三圆点连接，线性空心环/实心圆点、左侧橙黄点缀）等结构语义；修正导入/导出箭头方向（导入 ↑、导出 ↓）、双色橡皮套袖比例、箭头端帽及近义图标撞车。
+- `scripts/check-icons.mjs` 支持单一点缀圆按“线性空心圆环 ↔ 实心同外径圆点”外径对齐校验；README 补充 `--dd-icon-accent` 状态色覆盖与点缀圆契约说明。
+- 测试同步为十类清单 365 个图标，新增五个业务域分组数量与代表图标覆盖断言；README 更新图标总数、分组、根导出与维护说明。
+
+## [0.3.0] - 2026-12-20
+
+### Added
+- 扫描 `dingdong-ui/src` 与 `rustDingdong/src/frontend/src` 的全部依赖图标（`@remixicon/vue` 实际使用 164 个 + 实活 `fas fa-*` 令牌 16 个），整理去重为 137 个 dd-* 目标（映射见 `docs/icon-dedupe-map.md`）。
+- 新增 `UI` 通用图标分组 `DD_ICON_NAMES_UI`（`src/ddIconNamesUi.ts`，111 个，线性与实心各 111 个，图标总数由 69 增至 180）：方向/导航、反馈/状态、基础操作、文件/时间、布局/视图、媒体/展示、窗口控制/多选、系统/网络/安全、文本/代码/数据、账号。
+- 根导出新增 `DD_ICON_NAMES_UI` 与 `DdIconNameUi`；`scripts/check-icons.mjs` 校验清单纳入 `ddIconNamesUi.ts`。
+
+### Changed
+- 主仓库依赖图标的去重归并：复用现有 dd-* 26 个目标（如 `RiSearchLine → dd-search`、`RiFilterLine/2Line/3Line → dd-filter`、`RiSettingsLine/3Line/4Line/RiListSettingsLine → dd-settings`、`RiCodeLine/RiCodeBoxLine/RiCodeSSlashLine/RiHtml5Line → dd-code`、`RiStackLine → dd-environment`、`RiRadarLine → dd-scan`、`RiExchangeLine(fas fa-exchange-alt) → dd-proxy` 等）；其余变体合并为新图标（如 `RiDeleteBinLine/6Line → dd-delete`、`RiEditLine/Edit2Line/PencilLine → dd-edit`、`RiFileExcelLine/2Line → dd-file-excel`、`RiListUnordered/RiListCheck(fas fa-list) → dd-list`、`RiCheckboxCircleLine/Fill → dd-check-circle`、`RiAlertLine/ErrorWarningLine → dd-warning` 等）。
+- 测试同步为五类清单 180 个图标，并补充 UI 分组覆盖断言；README 更新图标总数、分组与根导出说明。
+
 ## [0.2.0] - 2026-12-20
 
 ### Added

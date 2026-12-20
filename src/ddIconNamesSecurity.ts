@@ -1,0 +1,57 @@
+/** DdIcon 安全测试与攻防图标名称（G 类：Intruder/Hammer/Authz/扫描/漏洞/Collaborator/Sequencer）。 */
+export const DD_ICON_NAMES_SECURITY = [
+  // 攻击载荷与并发（12）
+  'dd-payload',
+  'dd-payload-marker',
+  'dd-attack-mode',
+  'dd-sniper',
+  'dd-pitchfork',
+  'dd-cluster-bomb',
+  'dd-resource-pool',
+  'dd-baseline',
+  'dd-race-condition',
+  'dd-throttle',
+  'dd-grep-match',
+  'dd-dictionary',
+  // 越权、会话与身份（10）
+  'dd-role-matrix',
+  'dd-idor',
+  'dd-anonymous',
+  'dd-similarity',
+  'dd-dedup',
+  'dd-session-replace',
+  'dd-session-plan',
+  'dd-credential',
+  'dd-api-key',
+  'dd-token',
+  // 漏洞扫描、带外与随机性（14）
+  'dd-vulnerability',
+  'dd-passive-finding',
+  'dd-active-scan',
+  'dd-oob-callback',
+  'dd-dns-callback',
+  'dd-entropy',
+  'dd-token-sampling',
+  'dd-sequence-chart',
+  'dd-severity-critical',
+  'dd-severity-high',
+  'dd-severity-medium',
+  'dd-severity-low',
+  'dd-poc',
+  'dd-exploit',
+  // 常见漏洞类型与绕过（12）
+  'dd-brute-force',
+  'dd-fuzz',
+  'dd-waf-bypass',
+  'dd-xss',
+  'dd-sqli',
+  'dd-csrf',
+  'dd-ssrf',
+  'dd-rce',
+  'dd-path-traversal',
+  'dd-file-upload',
+  'dd-deserialization',
+  'dd-graphql'
+] as const
+
+export type DdIconNameSecurity = (typeof DD_ICON_NAMES_SECURITY)[number]

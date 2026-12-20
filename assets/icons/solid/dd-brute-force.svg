@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+  <path fill-rule="evenodd" d="M6.5 8.25a3.75 3.75 0 1 0 0 7.5a3.75 3.75 0 1 0 0-7.5zM6.5 10.6a1.4 1.4 0 1 1 0 2.8a1.4 1.4 0 1 1 0-2.8z"/>
+  <path d="M9.5 12h10M16 12v3M19 12v2.2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="dd-accent" d="M3.031 7.086L5.531 9.086A0.75 0.75 0 1 0 6.469 7.914L3.969 5.914A0.75 0.75 0 1 0 3.031 7.086zM20.031 5.914L17.531 7.914A0.75 0.75 0 1 0 18.469 9.086L20.969 7.086A0.75 0.75 0 1 0 20.031 5.914zM3.969 18.086L6.469 16.086A0.75 0.75 0 1 0 5.531 14.914L3.031 16.914A0.75 0.75 0 1 0 3.969 18.086z"/>
+</svg>

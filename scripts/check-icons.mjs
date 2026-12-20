@@ -19,7 +19,13 @@ const NAME_LIST_FILES = [
   'ddIconNamesNav.ts',
   'ddIconNamesPlugin.ts',
   'ddIconNamesDomain.ts',
-  'ddIconNamesState.ts'
+  'ddIconNamesState.ts',
+  'ddIconNamesUi.ts',
+  'ddIconNamesSecurity.ts',
+  'ddIconNamesNetwork.ts',
+  'ddIconNamesCodec.ts',
+  'ddIconNamesWidget.ts',
+  'ddIconNamesPlatform.ts'
 ]
 // 线性为开放折线箭头、实心为三角块箭头的点缀（共用同一箭头中心线，头部按线/实惯例区分）
 const OPEN_CHEVRON_ARROW_ACCENTS = new Set(['dd-decoder', 'dd-websocket', 'dd-repeater'])
@@ -56,8 +62,19 @@ for (const [name, content] of lineEntries) {
   if (!/<svg[^>]*\bstroke="currentColor"/.test(content)) fail(`${file}: 根 <svg> 需 stroke="currentColor"`)
   if (!/<svg[^>]*stroke-linecap="round"/.test(content)) fail(`${file}: 根 <svg> 需 stroke-linecap="round"`)
   if (!/<svg[^>]*stroke-linejoin="round"/.test(content)) fail(`${file}: 根 <svg> 需 stroke-linejoin="round"`)
+  const pairedSolid = solidEntries.find(([n]) => n === name)?.[1]
   for (const m of content.matchAll(/<([a-z]+)\b[^>]*\bclass="dd-accent"[^>]*\/?>/g)) {
-    if (m[1] === 'circle' || /d="[^"]*[zZ]/.test(m[0])) {
+    if (m[1] === 'circle') {
+      const num = (k) => parseFloat((m[0].match(new RegExp(`\\b${k}="([^"]+)"`)) || [])[1])
+      const sw = num('stroke-width') || 1.5
+      const isOuterAlignedRing = pairedSolid && [...pairedSolid.matchAll(/<circle\b[^>]*\bclass="dd-accent"[^>]*\/?>/g)].some((sm) => {
+        const snum = (k) => parseFloat((sm[0].match(new RegExp(`\\b${k}="([^"]+)"`)) || [])[1])
+        return snum('cx') === num('cx') && snum('cy') === num('cy') && Math.abs(snum('r') - (num('r') + sw / 2)) <= 0.05
+      })
+      if (!isOuterAlignedRing) {
+        fail(`${file}: 线性版闭合 dd-accent（圆点/封闭路径）需改为 class="dd-accent dd-accent-fill"，避免渲染成空心环`)
+      }
+    } else if (/d="[^"]*[zZ]/.test(m[0])) {
       fail(`${file}: 线性版闭合 dd-accent（圆点/封闭路径）需改为 class="dd-accent dd-accent-fill"，避免渲染成空心环`)
     }
   }
@@ -161,7 +178,7 @@ function checkSolidPolygons(file, content) {
   }
 }
 
-function accentShapes(svg) {
+function accentShapes(svg, isLine) {
   const shapes = []
   for (const m of svg.matchAll(/<([a-z]+)\b([^>]*)\bclass="dd-accent(?:\s+dd-accent-fill)?"([^>]*)\/?>/g)) {
     const attrs = `${m[2]} ${m[3]}`
@@ -169,7 +186,10 @@ function accentShapes(svg) {
       const v = parseFloat((attrs.match(new RegExp(`\\b${k}="([^"]+)"`)) || [])[1])
       return Number.isNaN(v) ? null : v
     }
-    shapes.push({ tag: m[1], cx: num('cx'), cy: num('cy'), r: num('r') })
+    const filled = /\bdd-accent-fill\b/.test(m[0]) || (isLine ? /fill="currentColor"/.test(attrs) : !/fill="none"/.test(attrs))
+    const sw = num('stroke-width') ?? (isLine ? 1.5 : 0)
+    const r = num('r')
+    shapes.push({ tag: m[1], cx: num('cx'), cy: num('cy'), r, filled, outer: filled ? r : r + sw / 2 })
   }
   return shapes
 }
@@ -204,8 +224,8 @@ for (const [name, lineContent] of svgs) {
       }
     })
   }
-  const la = accentShapes(lineContent)
-  const sa = accentShapes(solidContent)
+  const la = accentShapes(lineContent, true)
+  const sa = accentShapes(solidContent, false)
   if (la.length === 0 || sa.length === 0) {
     fail(`${name}: 缺少橙黄点缀（线性与实心版均需至少 1 处 class="dd-accent"）`)
     continue
@@ -214,15 +234,24 @@ for (const [name, lineContent] of svgs) {
     fail(`${name}: 线性版与实心版 dd-accent 形状数量不一致（线性 ${la.length} 处，实心 ${sa.length} 处）`)
     continue
   }
+  let singleOuterAlignedCircle = false
   la.forEach((l, i) => {
     const s = sa[i]
-    if (l.tag === 'circle' && s.tag === 'circle' && (l.cx !== s.cx || l.cy !== s.cy || l.r !== s.r)) {
-      fail(`${name}: 第 ${i + 1} 个 dd-accent 圆点线实参数不一致（线性 ${l.cx},${l.cy},r=${l.r} vs 实心 ${s.cx},${s.cy},r=${s.r}）`)
+    if (l.tag !== 'circle' || s.tag !== 'circle') return
+    if (Math.abs(l.cx - s.cx) > 0.05 || Math.abs(l.cy - s.cy) > 0.05) {
+      fail(`${name}: 第 ${i + 1} 个 dd-accent 圆点线实圆心不一致（线性 ${l.cx},${l.cy} vs 实心 ${s.cx},${s.cy}）`)
+      return
     }
+    if (Math.abs(l.r - s.r) <= 0.05) return
+    if (la.length === 1 && !l.filled && s.filled && Math.abs(l.outer - s.outer) <= 0.05) {
+      singleOuterAlignedCircle = true
+      return
+    }
+    fail(`${name}: 第 ${i + 1} 个 dd-accent 圆点线实参数不一致（线性 ${l.cx},${l.cy},r=${l.r} vs 实心 ${s.cx},${s.cy},r=${s.r}）`)
   })
   const iou = accentIoU(lineContent, solidContent)
   const minIoU = OPEN_CHEVRON_ARROW_ACCENTS.has(name) ? 0.5 : 0.95
-  if (iou < minIoU) {
+  if (!singleOuterAlignedCircle && iou < minIoU) {
     fail(`${name}: 线性版与实心版点缀形状不一致（IoU=${iou.toFixed(3)} < ${minIoU}），请由同一中心线或外轮廓派生，勿手写近似多边形`)
   }
 }

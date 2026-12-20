@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+  <path fill-rule="evenodd" d="M12 3.2l7.6 4.4v8.8L12 20.8l-7.6-4.4V7.6z"/>
+  <circle class="dd-accent" cx="12" cy="12" r="1.6"/>
+  <path class="dd-accent" d="M8.2 12.75L9 12.75A0.75 0.75 0 1 0 9 11.25L8.2 11.25A0.75 0.75 0 1 0 8.2 12.75zM15 12.75L15.8 12.75A0.75 0.75 0 1 0 15.8 11.25L15 11.25A0.75 0.75 0 1 0 15 12.75z"/>
+</svg>
