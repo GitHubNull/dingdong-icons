@@ -31,4 +31,21 @@
 
 - `feedbackIconMap`：已全部迁移为 `dd-*` 单色兼容组件，无残留。
 - `fasIconMap`：83 / 91 迁移为 `dd-*`，8 条保留（见上表）。
-- `docs/icon-dedupe-map.md`：165 个 Remix 来源 → 137 个 `dd-*` 目标，全部目标均在 0.4.1 目录中存在；主应用与 `dingdong-ui` 的组件级迁移见下游仓库。
+- `docs/icon-dedupe-map.md`：165 个 Remix 来源 → 137 个 `dd-*` 目标，全部目标均在 0.4.1 目录中存在；主应用（198 文件 / 159 图标）与 `dingdong-ui`（42 组件 / 4 测试 / 49 展示站文件）的组件级迁移随 `dingdong-ui@0.9.1` 与主应用 `feat/dd-icon-full-migration` 分支落地。
+
+## 4. 下游展示站（dingdong-ui showcase，demo-only）保留的 RemixIcon
+
+`dingdong-ui` 的组件源码、测试与主页/组件页示例已迁移；`showcase/src` 的演示数据集仍有 18 个通用示例图标（非产品 UI）因无语义等价 `dd-*` 而保留 RemixIcon（15 个文件，随 `dingdong-ui@0.9.1` 登记）：
+
+| RemixIcon | 建议新增 `dd-*` | RemixIcon | 建议新增 `dd-*` |
+|---|---|---|---|
+| `RiBankCardLine` | `dd-bank-card` | `RiMapPin2Line` | `dd-map-pin` |
+| `RiBriefcaseLine` | `dd-briefcase` | `RiMenuLine` | `dd-menu`（同 `fas fa-bars`） |
+| `RiCheckboxBlankCircleLine` | `dd-radio` / `dd-circle` | `RiPrinterLine` | `dd-printer` |
+| `RiFolderAddLine` | `dd-folder-add` | `RiShoppingBagLine` | `dd-shopping-bag` |
+| `RiHeartLine` | `dd-heart`（同 `fas fa-heart`） | `RiShoppingCartLine` / `RiShoppingCart2Line` | `dd-shopping-cart` |
+| `RiIdCardLine` | `dd-id-card` | `RiStarLine` / `RiStarFill` | `dd-star`（同 `fas fa-star`） |
+| `RiMailLine` | `dd-mail` | `RiTranslate2` | `dd-translate` |
+| `RiTruckLine` | `dd-truck` | `RiUserAddLine` | `dd-user-add` |
+
+补齐上述图标后，按同样步骤更新 `dingdong-ui/showcase/src` 的导入与 `dingdong-ui/CHANGELOG.md`；主应用无对应需求。
