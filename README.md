@@ -55,3 +55,19 @@ git push origin main --tags
 ```
 
 前提：npm 包设置的 Trusted Publisher 已绑定 `GitHubNull/dingdong-icons` 与 workflow `ci.yml`（允许 `npm publish`）。
+
+## 文档导航
+
+| 文档 | 适用对象 | 内容 |
+|------|----------|------|
+| [使用教程](docs/usage/getting-started.md) | 业务前端开发者 | 安装、`DdIcon` API、七档密度、点缀状态色、`fas` 解析、Remix 混用与 FAQ |
+| [开发维护教程](docs/development/contributing-guide.md) | 人类维护者 | 环境搭建、新增/修改图标七步流程、几何陷阱、测试与发版 |
+| [AI 开发维护指导教程](docs/ai/maintenance-guide.md) | AI 代理与协作者 | 基线冻结、几何工具链、光栅 QA 分流、浏览器自动化与多代理协作 |
+| [AGENTS.md](AGENTS.md) | AI 编码代理 | 仓库级红线、改动边界、验收门禁与提交发版纪律 |
+| [去重映射表](docs/icon-dedupe-map.md) | 维护者 | 主仓库 `RemixIcon` / `fas` 依赖到 `dd-*` 的归并对照 |
+| [路线图目录](docs/icon-roadmap-catalog.md) | 维护者 / 产品 | 五大业务域前瞻储备图标清单 |
+
+## 开源协议与法律声明
+
+- 本项目基于 [MIT License](LICENSE) 开源（`Copyright (c) 2026 GitHubNull`）。
+- 使用本项目即表示同意[法律免责声明](DISCLAIMER.md)，包括无担保与责任限制、第三方商标与依赖许可归属，以及安全攻防类图标仅限授权测试、防御研究与教学的合规要求。

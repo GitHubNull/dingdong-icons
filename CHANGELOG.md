@@ -2,6 +2,15 @@
 
 本项目的所有重要变更都会记录在此文件中，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+## [0.4.1] - 2026-12-20
+
+### Added
+- 新增根目录 `AGENTS.md`（AI 代理工作规范，中英关键条款）与 `DISCLAIMER.md`（法律免责声明，中英关键条款）。
+- 新增 `docs/` 语义化子目录教程：`docs/usage/getting-started.md`（使用教程）、`docs/development/contributing-guide.md`（人类开发者开发维护教程）、`docs/ai/maintenance-guide.md`（AI 开发维护指导教程）。
+- `README.md` 新增文档导航与开源协议/法律声明入口。
+
 ## [0.4.0] - 2026-12-20
 
 ### Added
