@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import DdIcon from '@/DdIcon.vue'
 import { DENSITY_KEY, useDdIconDensity, type ControlDensity } from '@/density'
-import { ddIconComponent } from '@/ddIconComponent'
+import { ddIconComponent, ddMonoIconComponent } from '@/ddIconComponent'
 import {
   DD_ICON_INNER,
   DD_ICON_NAMES,
@@ -232,5 +232,44 @@ describe('ddIconComponent 包装组件', () => {
     expect(svg.attributes('width')).toBe('18')
     expect(svg.classes()).toContain('menu-icon')
     expect(ddIconComponent('dd-settings')).toBe(Comp)
+  })
+
+  it('accent 选项与默认尺寸参与缓存键，attrs 可覆盖默认尺寸', () => {
+    const mono = ddMonoIconComponent('dd-plus')
+    expect(ddMonoIconComponent('dd-plus')).toBe(mono)
+    expect(ddIconComponent('dd-plus')).not.toBe(mono)
+    expect(ddMonoIconComponent('dd-plus', { variant: 'solid' })).toBe(
+      ddIconComponent('dd-plus', { accent: 'inherit', defaultSize: 24, variant: 'solid' })
+    )
+    const svg = mount(mono, {
+      attrs: { size: '14', class: 'x', style: { color: 'red' } }
+    }).find('svg')
+    expect(svg.attributes('width')).toBe('14')
+    expect(svg.classes()).toContain('x')
+    expect(svg.attributes('style')).toContain('color: red')
+    expect(svg.attributes('style')).toContain('--dd-icon-accent: currentColor')
+  })
+
+  it('单色兼容组件未传 size 时默认 24px 且不受外层 density 影响', () => {
+    const Host = defineComponent({
+      setup() {
+        useDdIconDensity(() => 'sm')
+        return () => h(ddMonoIconComponent('dd-close'))
+      }
+    })
+    const svg = mount(Host).find('svg')
+    expect(svg.attributes('width')).toBe('24')
+    expect(svg.attributes('style')).toContain('--dd-icon-accent: currentColor')
+  })
+})
+
+describe('DdIcon accent', () => {
+  it('默认不写内联点缀变量，inherit 跟随 currentColor，自定义颜色原样注入', () => {
+    const def = mount(DdIcon, { props: { name: 'dd-close' } })
+    expect(def.find('svg').attributes('style') ?? '').not.toContain('--dd-icon-accent')
+    const inherit = mount(DdIcon, { props: { name: 'dd-close', accent: 'inherit' } })
+    expect(inherit.find('svg').attributes('style')).toContain('--dd-icon-accent: currentColor')
+    const custom = mount(DdIcon, { props: { name: 'dd-close', accent: '#123456' } })
+    expect(custom.find('svg').attributes('style')).toContain('--dd-icon-accent: #123456')
   })
 })

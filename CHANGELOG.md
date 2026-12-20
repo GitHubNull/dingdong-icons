@@ -4,6 +4,18 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-20
+
+### Added
+- `DdIcon` 新增可选 `accent` prop（`'inherit'` 跟随 `currentColor`，省略/`'theme'` 保持主题琥珀，也可传任意 CSS 颜色）。
+- `ddIconComponent` 支持可选配置 `{ accent, defaultSize, variant }`（选项参与缓存键，显式 attrs 覆盖默认值）；新增导出 `ddMonoIconComponent(name, options?)`：点缀色跟随 `currentColor`，未传 `size` 时默认 24px 且不受外层 `density` 影响，供自 RemixIcon 迁移的调用点与历史兜底映射复用。
+- 新增 `docs/icon-gap-list.md`：登记 `fasIconMap` 中暂无语义等价 `dd-*`、仍保留 RemixIcon 的 8 个条目及建议补充的 `dd-*` 名称；`dingdong-icons/remix` 记录为兼容出口。
+
+### Changed
+- `feedbackIconMap` 四项（success/info/warning/error）全部改为 `dd-*` 单色兼容组件（`dd-check-circle` / `dd-info` / `dd-warning` / `dd-close-circle`）。
+- `fasIconMap` 91 条映射保持键不变：83 条改指 `dd-*` 单色兼容组件（含 `fas fa-chevron-*` 指向 `dd-chevron-*`），其余 8 条保留 RemixIcon 并登记入缺口清单。
+- 测试同步为 `dd-*` 兼容组件断言，新增 `accent` 选项、默认尺寸绕过 `density`、attrs 覆盖与缓存键测试；README 与使用教程补充兼容包装说明。
+
 ## [0.4.1] - 2026-12-20
 
 ### Added

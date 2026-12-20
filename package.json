@@ -1,6 +1,6 @@
 {
   "name": "dingdong-icons",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "type": "module",
   "description": "Dingdong shared icon system (DdIcon, fas/remix resolvers) for Vue 3",
   "license": "MIT",

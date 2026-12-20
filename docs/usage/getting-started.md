@@ -174,10 +174,13 @@ const iconComponent = computed(() => resolveFasIcon(props.icon))
 </template>
 ```
 
-### 8.2 `ddIconComponent(name)` 与 `feedbackIconMap`
+### 8.2 `ddIconComponent(name)`、`ddMonoIconComponent(name)` 与 `feedbackIconMap`
 
-- `ddIconComponent('dd-share')`：将名称包装为带缓存的 Vue 组件，自动透传 `size`、`variant`、`density`、`class` 等 attrs。
-- `feedbackIconMap`：内置 `success`、`info`、`warning`、`error` 四种反馈语义到 RemixIcon 组件的映射。
+- `ddIconComponent('dd-share', options?)`：将名称包装为带缓存的 Vue 组件，自动透传 `size`、`variant`、`density`、`class` 等 attrs；`options` 支持 `{ accent, defaultSize, variant }`，显式 attrs 会覆盖选项默认值。
+- `ddMonoIconComponent('dd-share', options?)`：单色兼容组件——点缀色跟随 `currentColor`，未传 `size` 时默认 24px（对齐 RemixIcon 默认尺寸且不受外层 `density` 影响），供自 RemixIcon 迁移或需要单色图标的调用点使用。
+- `DdIcon` 的 `accent` prop：`'inherit'` 跟随 `currentColor`，省略/`'theme'` 保持主题琥珀，也可传任意 CSS 颜色。
+- `feedbackIconMap`：内置 `success`、`info`、`warning`、`error` 四种反馈语义，全部为 `dd-*` 单色兼容组件（`dd-check-circle` / `dd-info` / `dd-warning` / `dd-close-circle`）。
+- `fasIconMap` 91 条历史映射中 83 条已指向 `dd-*`；其余 8 条保留 RemixIcon，见 [`../icon-gap-list.md`](../icon-gap-list.md)。
 
 ```ts
 import { ddIconComponent, feedbackIconMap } from 'dingdong-icons'

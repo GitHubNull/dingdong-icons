@@ -233,4 +233,9 @@
 pnpm icons:generate && pnpm icons:check && pnpm icons:review && pnpm type-check && pnpm test
 ```
 
-本轮只完成「扫描 → 去重 → 新增图标入库」；主仓库内 `Ri*` / `fa-*` 引用替换为 `dd-*` 的迁移改造属下一阶段。
+## 迁移执行状态（2026-12-20，dingdong-icons 0.5.0）
+
+- 本映射共 165 个 Remix 来源 → 137 个 `dd-*` 目标，全部目标已存在于 0.4.1 起的图标目录。
+- 主仓库补充映射（扫描后新增的 3 个来源）：`RiFolderLine → dd-folder`、`RiLink → dd-link`、`RiFlowChart → dd-pipeline`。
+- `dingdong-icons` 内部兜底：`feedbackIconMap` 已全部改为 `dd-*` 单色兼容组件；`fasIconMap` 83/91 改为 `dd-*`，剩余 8 条保留 RemixIcon 并记录在 [`icon-gap-list.md`](icon-gap-list.md)。
+- `dingdong-ui` 与 `rustDingdong` 主应用的组件级 `Ri*` → `dd-*` 迁移随 `dingdong-ui@0.9.0` / 主应用对应分支落地。

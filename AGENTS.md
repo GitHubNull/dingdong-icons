@@ -31,7 +31,7 @@ pnpm pack             # 触发 prepack 校验并打出 tgz（*.tgz 已被 gitign
 | `src/generated/iconInner.ts` | 自动生成的内层 SVG 字符串表 | **禁止手改**，只能由 `pnpm icons:generate` 生成 |
 | `src/DdIcon.vue`、`src/density.ts` | 组件与密度逻辑 | 修改需同步单测与使用教程 |
 | `scripts/*.mjs` | 生成、几何、门禁、评审脚本 | 放宽规则必须有明确几何依据，禁止为过门禁而削弱校验 |
-| `docs/` | 教程、映射与路线图 | 结构/API/流程变更须同步对应文档与链接 |
+| `docs/` | 教程、映射、缺口清单与路线图 | 结构/API/流程变更须同步对应文档与链接；残留 RemixIcon 兜底登记在 `docs/icon-gap-list.md` |
 
 **白名单红线**：`DD_ICON_NAMES_PLUGIN`（`src/ddIconNamesPlugin.ts`）与后端 `UI_ICONS` 白名单一一对应。未经用户明确要求，**不得增删或重命名 Plugin 组图标**；其余分组的 `dd-*` 由前端注册表直接解析。
 

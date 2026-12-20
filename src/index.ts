@@ -27,7 +27,8 @@ export { DD_ICON_NAMES_WIDGET } from './ddIconNamesWidget'
 export type { DdIconNameWidget } from './ddIconNamesWidget'
 export { DD_ICON_NAMES_PLATFORM } from './ddIconNamesPlatform'
 export type { DdIconNamePlatform } from './ddIconNamesPlatform'
-export { ddIconComponent } from './ddIconComponent'
+export { ddIconComponent, ddMonoIconComponent } from './ddIconComponent'
+export type { DdIconComponentOptions } from './ddIconComponent'
 export { fasIconMap, feedbackIconMap, resolveFasIcon } from './fasIconMap'
 export {
   CONTROL_DENSITIES,

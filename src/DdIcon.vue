@@ -10,12 +10,25 @@ const props = withDefaults(
     density?: ControlDensity
     /** line=线性（默认，RemixIcon 兼容）；solid=实心剪影 */
     variant?: 'line' | 'solid'
+    /** 点缀色覆盖：'inherit' → currentColor；省略/theme 保持主题默认；也可传任意 CSS 颜色 */
+    accent?: string
   }>(),
   { variant: 'line' }
 )
 
 const { tokens, densityStyle } = useDdIconDensity(() => props.density, 'dd-icon')
 const effectiveSize = computed(() => props.size ?? tokens.value?.iconSize ?? 24)
+
+const effectiveAccent = computed(() => {
+  if (!props.accent || props.accent === 'theme') return undefined
+  return props.accent === 'inherit' ? 'currentColor' : props.accent
+})
+
+const svgStyle = computed(() => {
+  const style: Record<string, string> = { ...densityStyle.value }
+  if (effectiveAccent.value) style['--dd-icon-accent'] = effectiveAccent.value
+  return style
+})
 
 const inner = computed(
   () =>
@@ -29,7 +42,7 @@ const inner = computed(
     class="dd-icon dd-icon--solid"
     :width="effectiveSize"
     :height="effectiveSize"
-    :style="densityStyle"
+    :style="svgStyle"
     viewBox="0 0 24 24"
     fill="currentColor"
     xmlns="http://www.w3.org/2000/svg"
@@ -41,7 +54,7 @@ const inner = computed(
     class="dd-icon"
     :width="effectiveSize"
     :height="effectiveSize"
-    :style="densityStyle"
+    :style="svgStyle"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
