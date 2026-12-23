@@ -2,7 +2,7 @@
 
 叮咚生态共享图标库（Vue 3 + TypeScript），从 `dingdong-ui` 抽离独立发布。
 
-- **DdIcon**：365 个 `dd-*` 自定义图标（线性 + 实心各 365 个），分 Nav 15 / Plugin 20 / Domain 25 / State 9 / UI 111 / Security 48 / Network 45 / Codec 37 / Widget 33 / Platform 22 十组，支持 `size`、`variant="line | solid"`、`density` 七档继承与 `--dd-icon-accent` 点缀色覆盖。
+- **DdIcon**：367 个 `dd-*` 自定义图标（线性 + 实心各 367 个），分 Nav 15 / Plugin 20 / Domain 25 / State 9 / UI 113 / Security 48 / Network 45 / Codec 37 / Widget 33 / Platform 22 十组，支持 `size`、`variant="line | solid"`、`density` 七档继承与 `--dd-icon-accent` 点缀色覆盖。
   - `UI` 组为 `dingdong-ui` 与 `rustDingdong` 现有依赖图标盘点去重后收编的通用图标（映射见 [`docs/icon-dedupe-map.md`](docs/icon-dedupe-map.md)）。
   - `Security / Network / Codec / Widget / Platform` 五组为面向主应用攻防、协议、编解码、工程化演进与组件库高级场景前瞻推演的储备图标（目录见 [`docs/icon-roadmap-catalog.md`](docs/icon-roadmap-catalog.md)）。
 - **字符串解析**：`resolveFasIcon` 兼容 `fas fa-xxx`、短名 `xxx` 与 `dd-*`，其中历史 `fas` 映射优先指向 `dd-*` 单色兼容组件，尚无语义等价的条目暂保留 RemixIcon（见 [`docs/icon-gap-list.md`](docs/icon-gap-list.md)）；`feedbackIconMap` 提供 success/info/warning/error 语义图标（全部为 `dd-*` 单色兼容组件）。

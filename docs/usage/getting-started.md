@@ -255,5 +255,5 @@ import searchSolidSvg from 'dingdong-icons/assets/icons/solid/dd-search.svg?raw'
    本包发布的是 TS 源码，请在支持 TS 的运行器（如 `tsx`、`vite-node`）或前端构建工具中执行。
 4. **升级同版本号本地 tgz 后页面没变化？**  
    删除消费方项目的 `node_modules/.vite` 缓存并重启 dev server。
-5. **如何预览全部 365 个图标？**  
+5. **如何预览全部 367 个图标？**  
    在图标库仓库运行 `pnpm icons:review`，用浏览器打开生成的 `tmp/icon-review.html`。

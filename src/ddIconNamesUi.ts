@@ -19,6 +19,8 @@ export const DD_ICON_NAMES_UI = [
   'dd-sort-desc',
   'dd-expand',
   'dd-collapse',
+  'dd-expand-diagonal',
+  'dd-collapse-diagonal',
   'dd-undo',
   'dd-redo',
   'dd-swap',
