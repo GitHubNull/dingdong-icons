@@ -72,3 +72,29 @@
 - 全部 185 个新图标均通过 `pnpm icons:check`：24×24 网格、无内联颜色、线实一一对应、主体圆外径一致、实心多边形防退化、开放点缀 `strokeOutline` 精确展开（IoU ≥ 0.95）。
 - 通过 `pnpm icons:review` 真实浏览器光栅化检查：新图标中心偏移均 ≤ 0.5 格，线实 bbox 比均 ≤ 1.25，并逐屏目检浅/深底 96px/24px/16px 表现。
 - 主仓后续接入时，优先复用本目录中的 `dd-*` 名称；若某图标需开放给后端插件 manifest 使用，须先在后端 `UI_ICONS` 白名单登记，不要直接混入现有 `Plugin` 组。
+
+---
+
+# 主题图标目录（v0.7.0，+66）
+
+## A. 分组总览
+
+本轮扩充与业务推演无关，为十二生肖与山海经两个文化主题，全部由「AI 白描线稿 → 中心线追踪 → 线实同构派生」全自动流水线产出（工具链见 `.qoder/skills/lineart-icon-pipeline/`，批次记录见 `.scratch/xwave/`）。
+
+| 分组 | 清单文件 | 导出常量 / 类型 | 数量 | 定位 |
+| --- | --- | --- | --- | --- |
+| Zodiac | `src/ddIconNamesZodiac.ts` | `DD_ICON_NAMES_ZODIAC` / `DdIconNameZodiac` | 36 | 十二生肖 × 严肃/可爱/优雅三气质 |
+| Shanhaijing | `src/ddIconNamesShanhaijing.ts` | `DD_ICON_NAMES_SHANHAIJING` / `DdIconNameShanhaijing` | 30 | 山海经角色 × 三气质 |
+| **合计** | | | **66** | |
+
+## B. 命名与气质约定
+
+- 生肖：`dd-zodiac-<动物英文>`（严肃 / 默认名）、`-cute`（可爱）、`-elegant`（优雅）；动物：rat / ox / tiger / rabbit / dragon / snake / horse / goat / monkey / rooster / dog / pig。
+- 山海经：`dd-sjh-<拼音>` 同规则；角色：jiuweihu（九尾狐）/ taotie（饕餮）/ zhulong（烛龙）/ jingwei（精卫）/ xingtian（刑天）/ baize（白泽）/ kuafu（夸父）/ nvwa（女娲）/ pangu（盘古）/ qiongqi（穷奇）。
+- 点缀约定：严肃/优雅为单琥珀眼（线性空心环 + 实心同外径圆点），可爱为琥珀双眼（线实同 r 实心点）；刑天双乳目等多点缀枚一律同 r 实心点。
+- 线宽约定：本批为白描风格，根 `stroke-width="0.25"`（区别于标准 dd 图标的 1.5），源图按 ≤6 笔极简构图保障 24/16px 可读性。
+
+## C. 质量门禁与验收
+
+- 全部 66 个新图标通过 `pnpm icons:check`（433 个全量）与 `pnpm type-check`、`pnpm test`（19/19）。
+- 经两轮「生成 → 评审页挑选 → 批注重画」闭环定稿（首轮 63 组直选 + 3 组带批注重画）；96/24/16px 浅/深底 rsvg 直渲逐枚验收。

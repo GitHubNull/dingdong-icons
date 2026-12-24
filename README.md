@@ -2,9 +2,10 @@
 
 叮咚生态共享图标库（Vue 3 + TypeScript），从 `dingdong-ui` 抽离独立发布。
 
-- **DdIcon**：367 个 `dd-*` 自定义图标（线性 + 实心各 367 个），分 Nav 15 / Plugin 20 / Domain 25 / State 9 / UI 113 / Security 48 / Network 45 / Codec 37 / Widget 33 / Platform 22 十组，支持 `size`、`variant="line | solid"`、`density` 七档继承与 `--dd-icon-accent` 点缀色覆盖。
+- **DdIcon**：433 个 `dd-*` 自定义图标（线性 + 实心各 433 个），分 Nav 15 / Plugin 20 / Domain 25 / State 9 / UI 113 / Security 48 / Network 45 / Codec 37 / Widget 33 / Platform 22 / Zodiac 36 / Shanhaijing 30 十二组，支持 `size`、`variant="line | solid"`、`density` 七档继承与 `--dd-icon-accent` 点缀色覆盖。
   - `UI` 组为 `dingdong-ui` 与 `rustDingdong` 现有依赖图标盘点去重后收编的通用图标（映射见 [`docs/icon-dedupe-map.md`](docs/icon-dedupe-map.md)）。
   - `Security / Network / Codec / Widget / Platform` 五组为面向主应用攻防、协议、编解码、工程化演进与组件库高级场景前瞻推演的储备图标（目录见 [`docs/icon-roadmap-catalog.md`](docs/icon-roadmap-catalog.md)）。
+  - `Zodiac / Shanhaijing` 两组为十二生肖（12×3 气质）与山海经角色（10×3 气质）主题图标，白描流水线产出、0.25 线宽，点缀为琥珀眼（目录见 [`docs/icon-roadmap-catalog.md`](docs/icon-roadmap-catalog.md)）。
 - **字符串解析**：`resolveFasIcon` 兼容 `fas fa-xxx`、短名 `xxx` 与 `dd-*`，其中历史 `fas` 映射优先指向 `dd-*` 单色兼容组件，尚无语义等价的条目暂保留 RemixIcon（见 [`docs/icon-gap-list.md`](docs/icon-gap-list.md)）；`feedbackIconMap` 提供 success/info/warning/error 语义图标（全部为 `dd-*` 单色兼容组件）。
 - **RemixIcon**：继续以 `@remixicon/vue` 为 peerDependency，并可通过 `dingdong-icons/remix` 统一导入。
 
@@ -28,7 +29,7 @@ import { RiSearchLine } from 'dingdong-icons/remix'
 </template>
 ```
 
-- 根导出：`DdIcon`、`DdIconName`、`DD_ICON_NAMES`、`DD_ICON_NAME_SET`、`isDdIconName`、`DD_ICON_INNER`、`DD_ICON_SOLID_INNER`、`DD_ICON_NAMES_NAV/PLUGIN/DOMAIN/STATE/UI/SECURITY/NETWORK/CODEC/WIDGET/PLATFORM`（及对应 `DdIconName*` 联合类型）、`ddIconComponent`、`ddMonoIconComponent`、`DdIconComponentOptions`、`resolveFasIcon`、`feedbackIconMap`、`fasIconMap`、`DENSITY_KEY`、`ControlDensity`。
+- 根导出：`DdIcon`、`DdIconName`、`DD_ICON_NAMES`、`DD_ICON_NAME_SET`、`isDdIconName`、`DD_ICON_INNER`、`DD_ICON_SOLID_INNER`、`DD_ICON_NAMES_NAV/PLUGIN/DOMAIN/STATE/UI/SECURITY/NETWORK/CODEC/WIDGET/PLATFORM/ZODIAC/SHANHAIJING`（及对应 `DdIconName*` 联合类型）、`ddIconComponent`、`ddMonoIconComponent`、`DdIconComponentOptions`、`resolveFasIcon`、`feedbackIconMap`、`fasIconMap`、`DENSITY_KEY`、`ControlDensity`。
 - 源码发布：SVG 已在发布前编译为纯 TS 字符串表（`src/generated/iconInner.ts`），运行时不依赖 `import.meta.glob` 或 `?raw`，无需 `optimizeDeps.exclude`。
 - 点缀色：SVG 内开放描边用 `class="dd-accent"`，闭合圆点/色块用 `class="dd-accent dd-accent-fill"`（线实均为实心填充），默认 `#f59e0b`，可在祖先元素设置 `--dd-icon-accent` 覆盖。单一点缀圆若与主体圆同为“线性空心圆环 ↔ 实心同外径圆点”（如 `dd-share`），按圆心一致且线性外半径 `r + stroke-width/2` 等于实心半径校验。`dd-check`、`dd-plus`、`dd-chevron-*` 等整枚由点缀构成的简单符号，状态色需同步设置 `--dd-icon-accent`（可设为 `currentColor` 跟随 `color`，或指定状态色），仅修改 `color` 不会覆盖默认琥珀色。`DdIcon` 支持 `accent="inherit"`（等同 `--dd-icon-accent: currentColor`）或任意 CSS 颜色；`ddMonoIconComponent(name)` 预置单色跟随 `currentColor` 且未传 `size` 时默认 24px（对齐 RemixIcon 默认尺寸，不受 `density` 影响），供自 RemixIcon 迁移的调用点复用。
 
@@ -43,7 +44,7 @@ pnpm test
 pnpm pack
 ```
 
-新增/修改图标须保持线性版与 `solid/` 一一对应，无内联颜色，并登记到 `src/ddIconNames*.ts` 之一（Nav/Plugin/Domain/State/UI/Security/Network/Codec/Widget/Platform；其中 Plugin 组与后端 `UI_ICONS` 白名单对应，其余 `dd-*` 由前端注册表直接解析）。
+新增/修改图标须保持线性版与 `solid/` 一一对应，无内联颜色，并登记到 `src/ddIconNames*.ts` 之一（Nav/Plugin/Domain/State/UI/Security/Network/Codec/Widget/Platform/Zodiac/Shanhaijing；其中 Plugin 组与后端 `UI_ICONS` 白名单对应，其余 `dd-*` 由前端注册表直接解析）。
 
 ## 发布
 

@@ -16,7 +16,7 @@ dingdong-icons/
 ├── src/
 │   ├── DdIcon.vue           # 图标组件（线/实切换、尺寸、密度、点缀色）
 │   ├── registry.ts          # 组装 10 组清单、类型守卫、内层 SVG 表
-│   ├── ddIconNames*.ts      # 10 个业务分组清单
+│   ├── ddIconNames*.ts      # 12 个业务分组清单
 │   ├── density.ts           # 七档密度 token 与 provide/inject
 │   ├── fasIconMap.ts        # fas 字符串/短名/dd-* → Vue 组件
 │   ├── ddIconComponent.ts   # dd-* → 带缓存的 Vue 组件包装器

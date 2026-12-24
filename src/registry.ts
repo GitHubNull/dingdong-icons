@@ -8,6 +8,8 @@ import { DD_ICON_NAMES_NETWORK } from './ddIconNamesNetwork'
 import { DD_ICON_NAMES_CODEC } from './ddIconNamesCodec'
 import { DD_ICON_NAMES_WIDGET } from './ddIconNamesWidget'
 import { DD_ICON_NAMES_PLATFORM } from './ddIconNamesPlatform'
+import { DD_ICON_NAMES_ZODIAC } from './ddIconNamesZodiac'
+import { DD_ICON_NAMES_SHANHAIJING } from './ddIconNamesShanhaijing'
 import { DD_ICON_INNER as GENERATED_LINE_INNER, DD_ICON_SOLID_INNER as GENERATED_SOLID_INNER } from './generated/iconInner'
 
 /** 全部 DdIcon 图标名称（联合类型，组件 props 与查表均以此为准）。 */
@@ -21,7 +23,9 @@ export const DD_ICON_NAMES = [
   ...DD_ICON_NAMES_NETWORK,
   ...DD_ICON_NAMES_CODEC,
   ...DD_ICON_NAMES_WIDGET,
-  ...DD_ICON_NAMES_PLATFORM
+  ...DD_ICON_NAMES_PLATFORM,
+  ...DD_ICON_NAMES_ZODIAC,
+  ...DD_ICON_NAMES_SHANHAIJING
 ] as const
 
 export type DdIconName = (typeof DD_ICON_NAMES)[number]

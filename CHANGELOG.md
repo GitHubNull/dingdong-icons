@@ -4,6 +4,19 @@
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-24
+
+### Added
+- 新增 2 个主题分组、共 66 个 `dd-*` 图标（线性与实心各 66 个，图标总数 367 → 433，全部由「AI 白描线稿 → 中心线追踪 → 线实同构派生」流水线产出，见 `.qoder/skills/lineart-icon-pipeline/` 与 `.scratch/xwave/`）：
+  - `Zodiac` 十二生肖（`DD_ICON_NAMES_ZODIAC` / `DdIconNameZodiac`，36 个）：鼠/牛/虎/兔/龙/蛇/马/羊/猴/鸡/狗/猪 × 严肃（默认名）/`-cute` 可爱/`-elegant` 优雅三种气质，点缀为琥珀眼（严肃/优雅单眼、可爱双眼）。
+  - `Shanhaijing` 山海经（`DD_ICON_NAMES_SHANHAIJING` / `DdIconNameShanhaijing`，30 个）：九尾狐/饕餮/烛龙/精卫/刑天/白泽/夸父/女娲/盘古/穷奇 × 三种气质，命名 `dd-sjh-<拼音>`。
+- 白描批采用 0.25 线宽（区别于标准 dd 图标的 1.5），极简源图（≤6 笔）保障小尺寸可读性。
+- 新增清单文件 `src/ddIconNamesZodiac.ts`、`src/ddIconNamesShanhaijing.ts`，注册进 `src/registry.ts` 与根导出 `src/index.ts`；门禁 `scripts/check-icons.mjs` 清单同步为 12 组。
+
+### Changed
+- 测试计数断言 391 → 433（新增两组清单唯一性校验）；README / AGENTS / 使用与维护教程 / 缺口清单计数同步。
+- `docs/icon-roadmap-catalog.md` 追加两个主题分组目录。
+
 ## [0.6.0] - 2026-12-23
 
 ### Added

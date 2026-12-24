@@ -23,6 +23,8 @@ import { DD_ICON_NAMES_NETWORK } from '@/ddIconNamesNetwork'
 import { DD_ICON_NAMES_CODEC } from '@/ddIconNamesCodec'
 import { DD_ICON_NAMES_WIDGET } from '@/ddIconNamesWidget'
 import { DD_ICON_NAMES_PLATFORM } from '@/ddIconNamesPlatform'
+import { DD_ICON_NAMES_ZODIAC } from '@/ddIconNamesZodiac'
+import { DD_ICON_NAMES_SHANHAIJING } from '@/ddIconNamesShanhaijing'
 
 vi.mock('vue', async () => {
   const { createRequire } = await import('node:module')
@@ -30,7 +32,7 @@ vi.mock('vue', async () => {
 })
 
 describe('DdIcon 注册表', () => {
-  it('联合类型由十类清单组装且全局唯一（367 个）', () => {
+  it('联合类型由十二类清单组装且全局唯一（433 个）', () => {
     const all = [
       ...DD_ICON_NAMES_NAV,
       ...DD_ICON_NAMES_PLUGIN,
@@ -41,9 +43,11 @@ describe('DdIcon 注册表', () => {
       ...DD_ICON_NAMES_NETWORK,
       ...DD_ICON_NAMES_CODEC,
       ...DD_ICON_NAMES_WIDGET,
-      ...DD_ICON_NAMES_PLATFORM
+      ...DD_ICON_NAMES_PLATFORM,
+      ...DD_ICON_NAMES_ZODIAC,
+      ...DD_ICON_NAMES_SHANHAIJING
     ]
-    expect(DD_ICON_NAMES).toHaveLength(367)
+    expect(DD_ICON_NAMES).toHaveLength(433)
     expect([...DD_ICON_NAMES]).toEqual(all)
     expect(new Set(all).size).toBe(all.length)
   })

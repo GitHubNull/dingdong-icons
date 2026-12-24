@@ -5,7 +5,7 @@
 
 ## 1. `fasIconMap` 保留 RemixIcon 的条目（8 条）
 
-`src/fasIconMap.ts` 的 91 条历史映射中，83 条已指向 `dd-*` 单色兼容组件；以下 8 条因当前 367 个 `dd-*` 图标中没有语义/造型等价项而暂保留 RemixIcon 组件。补齐对应 `dd-*` 后，在 `fasIconMap.ts` 中改为 `ddMonoIconComponent('<dd-name>')` 并更新 `test/fasIconMap.spec.ts` 与本节。
+`src/fasIconMap.ts` 的 91 条历史映射中，83 条已指向 `dd-*` 单色兼容组件；以下 8 条因当前 433 个 `dd-*` 图标中没有语义/造型等价项而暂保留 RemixIcon 组件。补齐对应 `dd-*` 后，在 `fasIconMap.ts` 中改为 `ddMonoIconComponent('<dd-name>')` 并更新 `test/fasIconMap.spec.ts` 与本节。
 
 | `fas` 令牌 | 现映射 RemixIcon | 建议新增 `dd-*` | 说明 / 造型要点 |
 |---|---|---|---|

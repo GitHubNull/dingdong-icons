@@ -25,7 +25,9 @@ const NAME_LIST_FILES = [
   'ddIconNamesNetwork.ts',
   'ddIconNamesCodec.ts',
   'ddIconNamesWidget.ts',
-  'ddIconNamesPlatform.ts'
+  'ddIconNamesPlatform.ts',
+  'ddIconNamesZodiac.ts',
+  'ddIconNamesShanhaijing.ts'
 ]
 // 线性为开放折线箭头、实心为三角块箭头的点缀（共用同一箭头中心线，头部按线/实惯例区分）
 const OPEN_CHEVRON_ARROW_ACCENTS = new Set(['dd-decoder', 'dd-websocket', 'dd-repeater'])

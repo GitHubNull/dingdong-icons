@@ -6,7 +6,7 @@
 
 - **名称**：`dingdong-icons`（叮咚生态共享图标库，Vue 3 + TypeScript）。
 - **发布形态**：**纯 TS / Vue SFC 源码发布**（`exports["."] = "./src/index.ts"`），运行时不依赖 `import.meta.glob` 或 `?raw`；消费方必须使用支持 Vue SFC + TS 的构建器（如 Vite、Nuxt）。
-- **当前规模**：367 个 `dd-*` 图标 ×（线性 + 实心），分为 10 个清单组（Nav 15 / Plugin 20 / Domain 25 / State 9 / UI 113 / Security 48 / Network 45 / Codec 37 / Widget 33 / Platform 22）。
+- **当前规模**：433 个 `dd-*` 图标 ×（线性 + 实心），分为 12 个清单组（Nav 15 / Plugin 20 / Domain 25 / State 9 / UI 113 / Security 48 / Network 45 / Codec 37 / Widget 33 / Platform 22 / Zodiac 36 / Shanhaijing 30）。
 - **配套导出**：`DdIcon` 组件、七档密度（`density.ts`）、`fas` 字符串解析（`fasIconMap.ts`）、`dingdong-icons/remix` 统一导出。
 
 ## 2. 常用命令（必须先跑通再汇报）
@@ -27,7 +27,7 @@ pnpm pack             # 触发 prepack 校验并打出 tgz（*.tgz 已被 gitign
 |------|------|----------|
 | `assets/icons/dd-*.svg` | 线性图标源文件 | 按任务修改；未点名的既有跟踪图标**禁止顺手改动** |
 | `assets/icons/solid/dd-*.svg` | 实心图标源文件 | 必须与线性版一一配对、同构派生 |
-| `src/ddIconNames*.ts` | 10 个业务分组清单 | 新增图标须登记进唯一分组，禁止跨组重复 |
+| `src/ddIconNames*.ts` | 12 个业务分组清单 | 新增图标须登记进唯一分组，禁止跨组重复 |
 | `src/generated/iconInner.ts` | 自动生成的内层 SVG 字符串表 | **禁止手改**，只能由 `pnpm icons:generate` 生成 |
 | `src/DdIcon.vue`、`src/density.ts` | 组件与密度逻辑 | 修改需同步单测与使用教程 |
 | `scripts/*.mjs` | 生成、几何、门禁、评审脚本 | 放宽规则必须有明确几何依据，禁止为过门禁而削弱校验 |

@@ -1,0 +1,204 @@
+{
+ "picks": {
+  "baize-cute": {
+   "choice": 1
+  },
+  "baize-elegant": {
+   "choice": 1
+  },
+  "baize-serious": {
+   "choice": 1
+  },
+  "dog-cute": {
+   "choice": 2
+  },
+  "dog-elegant": {
+   "choice": 2
+  },
+  "dog-serious": {
+   "redraw": true
+  },
+  "dragon-cute": {
+   "redraw": true
+  },
+  "dragon-elegant": {
+   "redraw": true
+  },
+  "dragon-serious": {
+   "redraw": true
+  },
+  "goat-cute": {
+   "redraw": true
+  },
+  "goat-elegant": {
+   "choice": 2
+  },
+  "goat-serious": {
+   "choice": 1
+  },
+  "horse-cute": {
+   "redraw": true
+  },
+  "horse-elegant": {
+   "choice": 2
+  },
+  "horse-serious": {
+   "choice": 1
+  },
+  "jingwei-cute": {
+   "choice": 2
+  },
+  "jingwei-elegant": {
+   "choice": 2
+  },
+  "jingwei-serious": {
+   "choice": 2
+  },
+  "jiuweihu-cute": {
+   "redraw": true
+  },
+  "jiuweihu-elegant": {
+   "choice": 1
+  },
+  "jiuweihu-serious": {
+   "redraw": true
+  },
+  "kuafu-cute": {
+   "redraw": true
+  },
+  "kuafu-elegant": {
+   "redraw": true
+  },
+  "kuafu-serious": {
+   "redraw": true
+  },
+  "monkey-cute": {
+   "redraw": true
+  },
+  "monkey-elegant": {
+   "choice": 1
+  },
+  "monkey-serious": {
+   "choice": 1
+  },
+  "nvwa-cute": {
+   "redraw": true
+  },
+  "nvwa-elegant": {
+   "choice": 2
+  },
+  "nvwa-serious": {
+   "redraw": true
+  },
+  "ox-cute": {
+   "choice": 1
+  },
+  "ox-elegant": {
+   "choice": 2
+  },
+  "ox-serious": {
+   "choice": 1
+  },
+  "pangu-cute": {
+   "choice": 1
+  },
+  "pangu-elegant": {
+   "redraw": true
+  },
+  "pangu-serious": {
+   "redraw": true
+  },
+  "pig-cute": {
+   "choice": 1
+  },
+  "pig-elegant": {
+   "choice": 1
+  },
+  "pig-serious": {
+   "redraw": true
+  },
+  "qiongqi-cute": {
+   "redraw": true
+  },
+  "qiongqi-elegant": {
+   "choice": 1
+  },
+  "qiongqi-serious": {
+   "choice": 1
+  },
+  "rabbit-cute": {
+   "choice": 1
+  },
+  "rabbit-elegant": {
+   "choice": 1
+  },
+  "rabbit-serious": {
+   "choice": 1
+  },
+  "rat-cute": {
+   "redraw": true
+  },
+  "rat-elegant": {
+   "choice": 1
+  },
+  "rat-serious": {
+   "choice": 2
+  },
+  "rooster-cute": {
+   "choice": 2
+  },
+  "rooster-elegant": {
+   "choice": 2
+  },
+  "rooster-serious": {
+   "choice": 2
+  },
+  "snake-cute": {
+   "choice": 2
+  },
+  "snake-elegant": {
+   "choice": 2
+  },
+  "snake-serious": {
+   "redraw": true
+  },
+  "taotie-cute": {
+   "choice": 1
+  },
+  "taotie-elegant": {
+   "redraw": true
+  },
+  "taotie-serious": {
+   "choice": 2
+  },
+  "tiger-cute": {
+   "choice": 1
+  },
+  "tiger-elegant": {
+   "choice": 2
+  },
+  "tiger-serious": {
+   "choice": 2
+  },
+  "xingtian-cute": {
+   "redraw": true
+  },
+  "xingtian-elegant": {
+   "choice": 1
+  },
+  "xingtian-serious": {
+   "redraw": true
+  },
+  "zhulong-cute": {
+   "redraw": true
+  },
+  "zhulong-elegant": {
+   "redraw": true
+  },
+  "zhulong-serious": {
+   "redraw": true
+  }
+ },
+ "total": 66,
+ "_saved_at": "2026-12-24T11:03:53.929104"
+}

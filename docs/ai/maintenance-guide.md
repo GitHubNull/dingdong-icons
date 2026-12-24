@@ -42,7 +42,7 @@ node ~/.qoder/skills/icon-set-audit/scripts/derive-solid.mjs iou assets/icons/dd
 # 导出全库点缀清单（含 path/rect/circle）
 node ~/.qoder/skills/icon-set-audit/scripts/derive-solid.mjs list-accents assets/icons
 
-# 通用静态门禁（传入全部 10 个清单）
+# 通用静态门禁（传入全部 12 个清单）
 node ~/.qoder/skills/icon-set-audit/scripts/check-icon-set.mjs \
   --lists "$(ls src/ddIconNames*.ts | paste -sd, -)"
 ```
@@ -86,7 +86,7 @@ node ~/.qoder/skills/icon-set-audit/scripts/check-icon-set.mjs \
 ## 4. 浏览器自动化避坑要点（Chrome DevTools MCP）
 
 1. `evaluate_script` 的 `function` 必须是函数表达式（如 `() => { ... }`），不要传裸 IIFE 字符串；页面级工具必须带 `pageId`。
-2. `?icon=<name>` 详情页**不挂载** `window.__ICON_QA__`；全库页标题中的 `READY x/734` 计数器可能滞后，只要 `window.__ICON_QA__.results.length === 734` 即已算完，按 `name` 去重后共 367 项。
+2. `?icon=<name>` 详情页**不挂载** `window.__ICON_QA__`；全库页标题中的 `READY x/866` 计数器可能滞后，只要 `window.__ICON_QA__.results.length === 866` 即已算完，按 `name` 去重后共 433 项。
 3. 截图与上传文件的 `filePath` 使用 `/tmp/...`（工程/工作区根目录外限制）。
 4. SVG 元素没有 `.click()` 方法，需要点击时用 `dispatchEvent`；`fixed` 元素判断可见性用 `getBoundingClientRect()`。
 5. 截图连续超时时，不要反复重试故障页，换用新的 `isolatedContext` 页面。

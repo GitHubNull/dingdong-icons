@@ -1,0 +1,208 @@
+{
+ "picks": {
+  "baize-cute": {
+   "choice": 1
+  },
+  "baize-elegant": {
+   "choice": 1
+  },
+  "baize-serious": {
+   "choice": 1
+  },
+  "dog-cute": {
+   "choice": 2
+  },
+  "dog-elegant": {
+   "choice": 2
+  },
+  "goat-elegant": {
+   "choice": 2
+  },
+  "goat-serious": {
+   "choice": 1
+  },
+  "horse-elegant": {
+   "choice": 2
+  },
+  "horse-serious": {
+   "choice": 1
+  },
+  "jingwei-cute": {
+   "choice": 2
+  },
+  "jingwei-elegant": {
+   "choice": 2
+  },
+  "jingwei-serious": {
+   "choice": 2
+  },
+  "jiuweihu-elegant": {
+   "choice": 1
+  },
+  "monkey-elegant": {
+   "choice": 1
+  },
+  "monkey-serious": {
+   "choice": 1
+  },
+  "nvwa-elegant": {
+   "choice": 2
+  },
+  "ox-cute": {
+   "choice": 1
+  },
+  "ox-elegant": {
+   "choice": 2
+  },
+  "ox-serious": {
+   "choice": 1
+  },
+  "pangu-cute": {
+   "choice": 1
+  },
+  "pig-cute": {
+   "choice": 1
+  },
+  "pig-elegant": {
+   "choice": 1
+  },
+  "qiongqi-elegant": {
+   "choice": 1
+  },
+  "qiongqi-serious": {
+   "choice": 1
+  },
+  "rabbit-cute": {
+   "choice": 1
+  },
+  "rabbit-elegant": {
+   "choice": 1
+  },
+  "rabbit-serious": {
+   "choice": 1
+  },
+  "rat-elegant": {
+   "choice": 1
+  },
+  "rat-serious": {
+   "choice": 2
+  },
+  "rooster-cute": {
+   "choice": 2
+  },
+  "rooster-elegant": {
+   "choice": 2
+  },
+  "rooster-serious": {
+   "choice": 2
+  },
+  "snake-cute": {
+   "choice": 2
+  },
+  "snake-elegant": {
+   "choice": 2
+  },
+  "taotie-cute": {
+   "choice": 1
+  },
+  "taotie-serious": {
+   "choice": 2
+  },
+  "tiger-cute": {
+   "choice": 1
+  },
+  "tiger-elegant": {
+   "choice": 2
+  },
+  "tiger-serious": {
+   "choice": 2
+  },
+  "xingtian-elegant": {
+   "choice": 1
+  },
+  "dog-serious": {
+   "redraw": true,
+   "note": "狗的耳朵太肥大太宽大了，显得呆萌而不是严肃，要选精神一点的，耳朵紧致一点的，显得精神气"
+  },
+  "dragon-cute": {
+   "choice": 3
+  },
+  "dragon-elegant": {
+   "choice": 3
+  },
+  "dragon-serious": {
+   "choice": 3
+  },
+  "goat-cute": {
+   "choice": 2
+  },
+  "horse-cute": {
+   "choice": 3
+  },
+  "jiuweihu-cute": {
+   "choice": 3
+  },
+  "jiuweihu-serious": {
+   "choice": 3
+  },
+  "kuafu-cute": {
+   "choice": 3
+  },
+  "kuafu-elegant": {
+   "choice": 2
+  },
+  "kuafu-serious": {
+   "choice": 2
+  },
+  "monkey-cute": {
+   "choice": 2
+  },
+  "nvwa-cute": {
+   "choice": 3
+  },
+  "nvwa-serious": {
+   "choice": 2
+  },
+  "pangu-elegant": {
+   "choice": 1
+  },
+  "pangu-serious": {
+   "redraw": true,
+   "note": "提示词生成有问题，没表现出开天辟地之神，巨斧劈混沌、身化山川 的效果。优化下提示词或者重新生成试试"
+  },
+  "pig-serious": {
+   "choice": 3
+  },
+  "qiongqi-cute": {
+   "choice": 1
+  },
+  "rat-cute": {
+   "choice": 3
+  },
+  "snake-serious": {
+   "choice": 3
+  },
+  "taotie-elegant": {
+   "choice": 2
+  },
+  "xingtian-cute": {
+   "choice": 3
+  },
+  "xingtian-serious": {
+   "redraw": true,
+   "note": "没有表现出无头效果，都是有头的"
+  },
+  "zhulong-cute": {
+   "choice": 3
+  },
+  "zhulong-elegant": {
+   "choice": 3
+  },
+  "zhulong-serious": {
+   "choice": 2
+  }
+ },
+ "total": 66,
+ "stroke_vote": null,
+ "_saved_at": "2026-12-24T11:50:08.141188"
+}

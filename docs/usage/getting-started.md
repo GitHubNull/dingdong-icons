@@ -229,12 +229,14 @@ if (typeof raw === 'string' && isDdIconName(raw)) {
 | `DD_ICON_NAMES_PLUGIN` | `DdIconNamePlugin` | 20 | 插件体系（对应后端 `UI_ICONS` 白名单） |
 | `DD_ICON_NAMES_DOMAIN` | `DdIconNameDomain` | 25 | 通用业务域 |
 | `DD_ICON_NAMES_STATE` | `DdIconNameState` | 9 | 状态反馈 |
-| `DD_ICON_NAMES_UI` | `DdIconNameUi` | 111 | 主仓库收编的通用 UI 图标（见[去重映射](../icon-dedupe-map.md)） |
+| `DD_ICON_NAMES_UI` | `DdIconNameUi` | 113 | 主仓库收编的通用 UI 图标（见[去重映射](../icon-dedupe-map.md)） |
 | `DD_ICON_NAMES_SECURITY` | `DdIconNameSecurity` | 48 | 攻防安全（见[路线图目录](../icon-roadmap-catalog.md)） |
 | `DD_ICON_NAMES_NETWORK` | `DdIconNameNetwork` | 45 | 协议与网络 |
 | `DD_ICON_NAMES_CODEC` | `DdIconNameCodec` | 37 | 编解码与数据视图 |
 | `DD_ICON_NAMES_WIDGET` | `DdIconNameWidget` | 33 | 高级组件与布局 |
 | `DD_ICON_NAMES_PLATFORM` | `DdIconNamePlatform` | 22 | 工程与自动化平台 |
+| `DD_ICON_NAMES_ZODIAC` | `DdIconNameZodiac` | 36 | 十二生肖主题（12 × 严肃/可爱/优雅三气质） |
+| `DD_ICON_NAMES_SHANHAIJING` | `DdIconNameShanhaijing` | 30 | 山海经角色主题（10 × 三气质，`dd-sjh-<拼音>`） |
 
 ## 11. 直接使用原始 SVG
 
@@ -255,5 +257,5 @@ import searchSolidSvg from 'dingdong-icons/assets/icons/solid/dd-search.svg?raw'
    本包发布的是 TS 源码，请在支持 TS 的运行器（如 `tsx`、`vite-node`）或前端构建工具中执行。
 4. **升级同版本号本地 tgz 后页面没变化？**  
    删除消费方项目的 `node_modules/.vite` 缓存并重启 dev server。
-5. **如何预览全部 367 个图标？**  
+5. **如何预览全部 433 个图标？**  
    在图标库仓库运行 `pnpm icons:review`，用浏览器打开生成的 `tmp/icon-review.html`。
